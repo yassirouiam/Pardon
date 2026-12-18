@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Ouiam 💌</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', 'Georgia', sans-serif;
+    background: radial-gradient(circle at top, #2b1055, #7597de);
+    min-height: 100vh;
+    display: flex; justify-content: center; align-items: center;
+    color: white; overflow-x: hidden;
+    padding: 20px;
+  }
+  .container {
+    text-align: center;
+    padding: 40px 30px;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.2);
+    max-width: 560px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  }
+  h1 { font-size: 2.2em; margin-bottom: 18px; }
+  p { font-size: 1.1em; margin: 14px 0; line-height: 1.7; }
+  button {
+    background: linear-gradient(45deg, #ff006e, #ffbe0b);
+    color: white; border: none;
+    padding: 14px 36px;
+    border-radius: 50px;
+    font-size: 17px; cursor: pointer;
+    margin: 10px 6px;
+    transition: all 0.3s;
+    font-weight: bold;
+  }
+  button:hover { transform: scale(1.08); box-shadow: 0 0 30px #ff006e; }
+  #boutonNon {
+    background: linear-gradient(45deg, #666, #999);
+    position: relative;
+  }
+  .heart {
+    position: fixed;
+    color: #ff006e;
+    font-size: 22px;
+    animation: float 5s linear forwards;
+    pointer-events: none;
+    z-index: 1;
+  }
+  @keyframes float {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(-120px) scale(1.6); opacity: 0; }
+  }
+  .step { display: none; }
+  .step.active { display: block; animation: fadeIn 0.6s ease; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  #final { margin-top: 20px; font-size: 1.15em; font-weight: bold; }
+  .signature { margin-top: 25px; font-style: italic; opacity: 0.85; font-size: 0.95em; }
+</style>
+</head>
+<body>
+
+  <!-- ÉTAPE 1 -->
+  <div class="container step active" id="step1">
+    <h1>💌 Ouiam,</h1>
+    <p>Je sais que tu es "m3assba" 😢😂  …</p>
+    <p>Alors j'ai codé quelque chose pour toi.</p>
+    <p><strong>Prête ?</strong></p>
+    <button onclick="goStep(2)">Continuer →</button>
+  </div>
+
+  <!-- ÉTAPE 2 -->
+  <div class="container step" id="step2">
+    <h1>🧠 Analyse du problème</h1>
+    <p><strong>Bug détecté :</strong> j'ai fait une erreur.</p>
+    <p><strong>Priorité :</strong> CRITIQUE ⚠️</p>
+    <p><strong>Cause racine :</strong> j'ai oublié ce qui compte vraiment.</p>
+    <p>ymkn bsbab <em>seda3 de 9ahewa 😂</em>… 3i kand7ik m3ak 😂(cliquer 3la voir solution).</p>
+    <button onclick="goStep(3)">Voir la solution →</button>
+  </div>
+
+  <!-- ÉTAPE 3 -->
+  <div class="container step" id="step3">
+    <h1>❤️ La solution</h1>
+    <p>Des excuses sincères.</p>
+    <p>Une promesse de faire mieux.</p>
+    <p>Et tout l'amour que je te porte.</p>
+    <p><strong>Est-ce que tu me pardonnes, Ouiam ?</strong></p>
+    <button onclick="repondreOui()">Oui ❤️</button>
+    <button id="boutonNon" onclick="fuir()">Non 😔</button>
+    <p id="final"></p>
+  </div>
+
+  <p class="signature">— Yassir 💙</p>
+
+<script>
+  // Navigation entre étapes
+  function goStep(n) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById('step' + n).classList.add('active');
+  }
+
+  // Réponse OUI
+  function repondreOui() {
+    document.getElementById('final').innerHTML =
+      "❤️ Merci zayn dyali ! Je te promets de faire mieux. Je t'aime ! ❤️";
+    for (let i = 0; i < 60; i++) setTimeout(createHeart, i * 60);
+    document.getElementById('boutonNon').style.display = 'none';
+  }
+
+  // Bouton NON qui fuit
+  function fuir() {
+    const btn = document.getElementById('boutonNon');
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 100);
+    btn.style.position = 'fixed';
+    btn.style.left = x + 'px';
+    btn.style.top = y + 'px';
+  }
+
+  // Cœurs animés
+  function createHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.innerHTML = '❤️';
+    h.style.left = Math.random() * 100 + 'vw';
+    h.style.animationDuration = (Math.random() * 3 + 3) + 's';
+    h.style.fontSize = (Math.random() * 20 + 14) + 'px';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6000);
+  }
+
+  // Easter egg : Ctrl + Shift + P
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'p') {
+      alert("💖 Message caché : Ouiam, tu es la personne la plus importante pour moi. ❤️\n\n— Yassir");
+    }
+  });
+</script>
+</body>
+</html>
